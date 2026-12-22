@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | MOM'SHOP</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --navy: #0a192f;
+            --navy-soft: #112240;
+            --blue-primary: #2563eb;
+            --blue-hover: #1d4ed8;
+            --blue-light: #eff6ff;
+            --white: #ffffff;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 55%, #1e3a8a 100%);
+            color: var(--navy);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 32px 0;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Subtle background glow accents */
+        body::before,
+        body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(85px);
+            opacity: 0.25;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        body::before {
+            width: 340px;
+            height: 340px;
+            background: var(--blue-primary);
+            top: -80px;
+            left: -80px;
+        }
+
+        body::after {
+            width: 300px;
+            height: 300px;
+            background: #60a5fa;
+            bottom: -60px;
+            right: -60px;
+        }
+
+        .auth-card {
+            position: relative;
+            z-index: 1;
+            background: var(--white);
+            border-radius: 24px;
+            overflow: hidden;
+            border: none;
+            color: var(--navy);
+            box-shadow: 0 25px 50px -12px rgba(2, 12, 27, 0.5);
+            animation: cardEnter 0.45s ease-out;
+        }
+
+        @keyframes cardEnter {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .brand-sidebar {
+            background: linear-gradient(160deg, var(--navy) 0%, var(--navy-soft) 65%, #1e3a8a 100%);
+            color: var(--white);
+            padding: 48px 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .brand-badge {
+            width: 54px;
+            height: 54px;
+            background: rgba(37, 99, 235, 0.2);
+            border: 1px solid rgba(96, 165, 250, 0.35);
+            color: #93c5fd;
+            border-radius: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+        }
+
+        .brand-sidebar h2 {
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            margin: 0;
+        }
+
+        .brand-sidebar h2 span {
+            color: #60a5fa;
+        }
+
+        .brand-divider {
+            width: 48px;
+            height: 4px;
+            background: var(--blue-primary);
+            border-radius: 2px;
+            margin: 18px 0;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 28px 0 0;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 14px;
+        }
+
+        .feature-list i {
+            color: #60a5fa;
+            font-size: 0.95rem;
+        }
+
+        .form-section {
+            padding: 44px 48px;
+            background: var(--white);
+        }
+
+        @media (max-width: 767.98px) {
+            .form-section {
+                padding: 32px 24px;
+            }
+        }
+
+        h1 {
+            font-weight: 800;
+            font-size: 1.85rem;
+            letter-spacing: -0.6px;
+            color: var(--navy);
+            margin: 0;
+        }
+
+        .blue-text {
+            color: var(--blue-primary);
+        }
+
+        .section-header {
+            font-weight: 700;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--blue-primary);
+            border-bottom: 2px solid var(--blue-light);
+            padding-bottom: 6px;
+            margin: 28px 0 18px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            font-size: 0.82rem;
+            color: var(--navy);
+            margin-bottom: 6px;
+            margin-left: 2px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 0.9rem;
+            pointer-events: none;
+            transition: color 0.2s ease;
+        }
+
+        .form-control,
+        .form-select {
+            border: 1.5px solid var(--border-color);
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-size: 0.93rem;
+            color: var(--navy);
+            background-color: #f8fafc;
+            transition: all 0.2s ease;
+        }
+
+        .has-icon {
+            padding-left: 40px;
+        }
+
+        .has-toggle {
+            padding-right: 42px;
+        }
+
+        .form-control::placeholder {
+            color: #94a3b8;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--blue-primary);
+            background-color: var(--white);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+            outline: none;
+        }
+
+        .input-wrapper:focus-within .input-icon {
+            color: var(--blue-primary);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #94a3b8;
+            padding: 4px 6px;
+            font-size: 0.92rem;
+            transition: color 0.2s ease;
+            z-index: 10;
+        }
+
+        .password-toggle:hover {
+            color: var(--blue-primary);
+        }
+
+        /* Password Strength Meter */
+        .strength-track {
+            height: 5px;
+            background: var(--border-color);
+            border-radius: 99px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .strength-bar {
+            height: 100%;
+            width: 0;
+            border-radius: 99px;
+            transition: width 0.25s ease, background-color 0.25s ease;
+        }
+
+        .strength-weak { width: 33%; background-color: #ef4444; }
+        .strength-medium { width: 66%; background-color: #f59e0b; }
+        .strength-strong { width: 100%; background-color: #22c55e; }
+
+        .strength-label {
+            font-size: 0.75rem;
+            margin-top: 4px;
+            color: var(--text-muted);
+            min-height: 16px;
+        }
+
+        .btn-register {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--blue-primary) 100%);
+            color: var(--white);
+            border: none;
+            padding: 15px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.98rem;
+            letter-spacing: 0.3px;
+            transition: all 0.22s ease;
+            box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.45);
+        }
+
+        .btn-register:hover {
+            background: linear-gradient(135deg, var(--navy-soft) 0%, var(--blue-hover) 100%);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -6px rgba(37, 99, 235, 0.55);
+        }
+
+        .btn-register:disabled {
+            opacity: 0.8;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .signup_link {
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .signup_link a {
+            color: var(--blue-primary);
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .signup_link a:hover {
+            color: var(--navy);
+            text-decoration: underline;
+        }
+
+        /* Toast Notifications Styling */
+        .notification-wrapper {
+            z-index: 1080;
+            width: 92%;
+            max-width: 440px;
+        }
+
+        .custom-alert {
+            background-color: var(--navy) !important;
+            color: var(--white) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 5px solid var(--blue-primary) !important;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .custom-alert-error {
+            background-color: var(--navy) !important;
+            color: var(--white) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 5px solid #ef4444 !important;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .fade.show {
+            animation: slideIn 0.35s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-16px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="notification-wrapper position-fixed top-0 start-50 translate-middle-x mt-3" id="toastContainer">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert {% if 'error' in message.tags %}custom-alert-error{% else %}custom-alert{% endif %} alert-dismissible fade show shadow-lg d-flex align-items-center" role="alert">
+                <i class="fas {% if 'error' in message.tags %}fa-exclamation-triangle text-danger{% elif 'success' in message.tags %}fa-check-circle text-success{% else %}fa-info-circle text-info{% endif %} me-2"></i>
+                <span>{{ message }}</span>
+                <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% if form.errors %}
+        {% for field in form %}
+            {% for error in field.errors %}
+                <div class="alert custom-alert-error alert-dismissible fade show shadow-lg d-flex align-items-center" role="alert">
+                    <i class="fas fa-exclamation-triangle text-danger me-2"></i>
+                    <span><strong>{{ field.label }}:</strong> {{ error }}</span>
+                    <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endfor %}
+        {% for error in form.non_field_errors %}
+            <div class="alert custom-alert-error alert-dismissible fade show shadow-lg d-flex align-items-center" role="alert">
+                <i class="fas fa-exclamation-circle text-danger me-2"></i>
+                <span>{{ error }}</span>
+                <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+</div>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-xl-11 col-xxl-10">
+            <div class="auth-card row g-0">
+                <div class="col-lg-4 brand-sidebar d-none d-lg-flex">
+                    <div>
+                        <div class="brand-badge">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <h2 class="display-6">MOM'<span>SHOP</span></h2>
+                        <div class="brand-divider"></div>
+                        <p class="lead fw-semibold mb-2">Elevate Your Business Management.</p>
+                        <p class="small opacity-75 mb-0">Global Concept. Professional Performance. Scalable Solutions.</p>
+
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check-circle"></i> Real-time order &amp; stock tracking</li>
+                            <li><i class="fas fa-check-circle"></i> Tailored retail &amp; wholesale tiers</li>
+                            <li><i class="fas fa-check-circle"></i> Secure account protection</li>
+                        </ul>
+                    </div>
+
+                    <div class="small opacity-50">
+                        &copy; MOM'SHOP Retail Platform
+                    </div>
+                </div>
+
+                <div class="col-lg-8 form-section">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div>
+                            <h1>Create <span class="blue-text">Account</span></h1>
+                            <p class="text-muted small mb-0 mt-1">Fill in your details to get started</p>
+                        </div>
+                        <div class="d-inline-flex align-items-center justify-content-center rounded-3" style="width: 46px; height: 46px; background: var(--blue-light); color: var(--blue-primary);">
+                            <i class="fas fa-user-plus fa-lg"></i>
+                        </div>
+                    </div>
+
+                    <form method="POST" id="registerForm">
+                        {% csrf_token %}
+
+                        <div class="section-header">
+                            <i class="fas fa-shield-alt"></i> 01. Account Details
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="id_username" class="form-label">Username</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-user input-icon"></i>
+                                    <input type="text" id="id_username" name="username" class="form-control has-icon" placeholder="Choose a username" value="{{ form.username.value|default:'' }}" autocomplete="username" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="id_email" class="form-label">Email Address</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-envelope input-icon"></i>
+                                    <input type="email" id="id_email" name="email" class="form-control has-icon" placeholder="you@example.com" value="{{ form.email.value|default:'' }}" autocomplete="email" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="password" class="form-label">Password</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-lock input-icon"></i>
+                                    <input type="password" name="password" class="form-control has-icon has-toggle" id="password" placeholder="Min. 8 characters" autocomplete="new-password" required>
+                                    <button type="button" class="password-toggle" onclick="toggleVisibility('password', 'toggleIcon')" aria-label="Toggle password visibility">
+                                        <i class="fas fa-eye" id="toggleIcon"></i>
+                                    </button>
+                                </div>
+                                <div class="strength-track">
+                                    <div id="password-strength-bar" class="strength-bar"></div>
+                                </div>
+                                <div id="password-strength-text" class="strength-label"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="confirm_password" class="form-label">Confirm Password</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-lock input-icon"></i>
+                                    <input type="password" name="confirm_password" class="form-control has-icon has-toggle" id="confirm_password" placeholder="Re-enter password" autocomplete="new-password" required>
+                                    <button type="button" class="password-toggle" onclick="toggleVisibility('confirm_password', 'confirmToggleIcon')" aria-label="Toggle confirm password visibility">
+                                        <i class="fas fa-eye" id="confirmToggleIcon"></i>
+                                    </button>
+                                </div>
+                                <div id="match-text" class="strength-label mt-2"></div>
+                            </div>
+                        </div>
+
+                        <div class="section-header">
+                            <i class="fas fa-id-card"></i> 02. Owner Information
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="id_first_name" class="form-label">First Name</label>
+                                <input type="text" id="id_first_name" name="first_name" class="form-control" placeholder="First name" value="{{ form.first_name.value|default:'' }}" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="id_last_name" class="form-label">Last Name</label>
+                                <input type="text" id="id_last_name" name="last_name" class="form-control" placeholder="Last name" value="{{ form.last_name.value|default:'' }}" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-phone input-icon"></i>
+                                    <input type="tel" name="phone" id="phone" class="form-control has-icon" placeholder="+237 6XX XXX XXX" value="{{ form.phone.value|default:'' }}" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="address" class="form-label">Address</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-map-marker-alt input-icon"></i>
+                                    <input type="text" name="address" id="address" class="form-control has-icon" placeholder="Neighbourhood" value="{{ form.address.value|default:'' }}" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-header">
+                            <i class="fas fa-sliders-h"></i> 03. Profile
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="id_city" class="form-label">City</label>
+                                <select id="id_city" name="city" class="form-select" required>
+                                    <option value="">Select City</option>
+                                    <option value="Douala" {% if form.city.value == 'Douala' %}selected{% endif %}>Douala</option>
+                                    <option value="Yaoundé" {% if form.city.value == 'Yaoundé' %}selected{% endif %}>Yaoundé</option>
+                                    <option value="Bamenda" {% if form.city.value == 'Bamenda' %}selected{% endif %}>Bamenda</option>
+                                    <option value="Bafoussam" {% if form.city.value == 'Bafoussam' %}selected{% endif %}>Bafoussam</option>
+                                    <option value="Garoua" {% if form.city.value == 'Garoua' %}selected{% endif %}>Garoua</option>
+                                    <option value="Maroua" {% if form.city.value == 'Maroua' %}selected{% endif %}>Maroua</option>
+                                    <option value="Ngaoundéré" {% if form.city.value == 'Ngaoundéré' %}selected{% endif %}>Ngaoundéré</option>
+                                    <option value="Kumba" {% if form.city.value == 'Kumba' %}selected{% endif %}>Kumba</option>
+                                    <option value="Limbe" {% if form.city.value == 'Limbe' %}selected{% endif %}>Limbe</option>
+                                    <option value="Buea" {% if form.city.value == 'Buea' %}selected{% endif %}>Buea</option>
+                                    <option value="Ebolowa" {% if form.city.value == 'Ebolowa' %}selected{% endif %}>Ebolowa</option>
+                                    <option value="Bertoua" {% if form.city.value == 'Bertoua' %}selected{% endif %}>Bertoua</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="id_customer_type" class="form-label">Account Type</label>
+                                <select id="id_customer_type" name="customer_type" class="form-select" required>
+                                    <option value="occasional" {% if form.customer_type.value == 'occasional' %}selected{% endif %}>Occasional Customer</option>
+                                    <option value="regular" {% if form.customer_type.value == 'regular' %}selected{% endif %}>Regular Customer</option>
+                                    <option value="wholesale" {% if form.customer_type.value == 'wholesale' %}selected{% endif %}>Wholesale Customer</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-register w-100 mt-4" id="submitBtn">
+                            Create Account <i class="fas fa-arrow-right ms-2"></i>
+                        </button>
+
+                        <div class="signup_link text-center mt-4">
+                            Already part of MOM'SHOP? <a href="{% url 'login' %}">Sign In</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    function showToast(message) {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        toast.className = 'alert custom-alert-error alert-dismissible fade show shadow-lg d-flex align-items-center';
+        toast.setAttribute('role', 'alert');
+        toast.innerHTML = `
+            <i class="fas fa-exclamation-triangle text-danger me-2"></i>
+            <span>${message}</span>
+            <button type="button" class="btn-close btn-close-white ms-auto" aria-label="Close"></button>
+        `;
+        container.appendChild(toast);
+        setTimeout(() => dismissAlert(toast), 5000);
+    }
+
+    function dismissAlert(alert) {
+        if (!alert) return;
+        alert.style.opacity = '0';
+        alert.style.transform = 'translateY(-10px)';
+        setTimeout(() => alert.remove(), 300);
+    }
+
+    function toggleVisibility(inputId, iconId) {
+        const input = document.getElementById(inputId);
+        const icon = document.getElementById(iconId);
+        const isPassword = input.type === 'password';
+        input.type = isPassword ? 'text' : 'password';
+        icon.classList.toggle('fa-eye', !isPassword);
+        icon.classList.toggle('fa-eye-slash', isPassword);
+    }
+
+    // Password strength & match indicator
+    const passwordInput = document.getElementById('password');
+    const confirmInput = document.getElementById('confirm_password');
+    const strengthBar = document.getElementById('password-strength-bar');
+    const strengthText = document.getElementById('password-strength-text');
+    const matchText = document.getElementById('match-text');
+
+    function updateMatchStatus() {
+        if (!confirmInput.value) {
+            matchText.textContent = '';
+            return;
+        }
+        if (passwordInput.value === confirmInput.value) {
+            matchText.textContent = 'Passwords match';
+            matchText.style.color = '#16a34a';
+        } else {
+            matchText.textContent = 'Passwords do not match';
+            matchText.style.color = '#dc2626';
+        }
+    }
+
+    passwordInput.addEventListener('input', (e) => {
+        const val = e.target.value;
+        let strength = 0;
+        if (val.length >= 8) strength++;
+        if (/[a-z]/.test(val) && /[A-Z]/.test(val)) strength++;
+        if (/\d/.test(val)) strength++;
+        if (/[^a-zA-Z\d]/.test(val)) strength++;
+
+        strengthBar.className = 'strength-bar';
+        if (!val.length) {
+            strengthText.textContent = '';
+        } else if (strength <= 1) {
+            strengthBar.classList.add('strength-weak');
+            strengthText.textContent = 'Weak password';
+            strengthText.style.color = '#dc2626';
+        } else if (strength <= 2) {
+            strengthBar.classList.add('strength-medium');
+            strengthText.textContent = 'Medium strength';
+            strengthText.style.color = '#d97706';
+        } else {
+            strengthBar.classList.add('strength-strong');
+            strengthText.textContent = 'Strong password';
+            strengthText.style.color = '#16a34a';
+        }
+        updateMatchStatus();
+    });
+
+    confirmInput.addEventListener('input', updateMatchStatus);
+
+    // Phone number formatting for Cameroon numbers
+    const phoneInput = document.getElementById('phone');
+    phoneInput.addEventListener('input', (e) => {
+        let value = e.target.value.replace(/\D/g, '');
+        if (value.startsWith('237')) {
+            value = value.substring(3);
+        }
+        value = value.substring(0, 9);
+        e.target.value = value.length > 0 ? '+237' + value : '';
+    });
+
+    // Validation & submit loading state
+    const registerForm = document.getElementById('registerForm');
+    const submitBtn = document.getElementById('submitBtn');
+
+    registerForm.addEventListener('submit', (e) => {
+        if (passwordInput.value !== confirmInput.value) {
+            e.preventDefault();
+            showToast('Passwords do not match.');
+            return;
+        }
+
+        const cleanPhone = phoneInput.value.replace(/\s/g, '');
+        const phoneRegex = /^(\+237|237)?[6-9]\d{8}$/;
+        if (!phoneRegex.test(cleanPhone)) {
+            e.preventDefault();
+            showToast('Please enter a valid Cameroonian phone number (e.g., +2376XXXXXXXX).');
+            return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> Creating Account...';
+    });
+
+    document.addEventListener('click', (event) => {
+        const closeBtn = event.target.closest('.btn-close');
+        if (closeBtn) {
+            dismissAlert(closeBtn.closest('.alert'));
+        }
+    });
+
+    setTimeout(() => {
+        document.querySelectorAll('.alert').forEach(dismissAlert);
+    }, 6000);
+</script>
+</body>
+</html>
