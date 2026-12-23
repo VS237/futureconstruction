@@ -166,3 +166,13 @@ cloudinary.config(
   api_secret = os.getenv('CLOUDINARY_API_SECRET'),
   secure = True
 )
+
+STORAGES = {
+    "default": {
+        "BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
+    },
+}
+
