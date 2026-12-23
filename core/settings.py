@@ -26,7 +26,7 @@ load_dotenv(os.path.join(BASE_DIR, ".env"))
 
 # Now use os.getenv to retrieve the values
 SECRET_KEY = os.getenv("SECRET_KEY")
-DEBUG = True  # Set to False for production, True for development
+DEBUG = False  # Set to False for production, True for development
 
 
 # SECURITY WARNING: keep the secret key used in production secret!
@@ -166,15 +166,3 @@ cloudinary.config(
   api_secret = os.getenv('CLOUDINARY_API_SECRET'),
   secure = True
 )
-
-STORAGES = {
-    "default": {
-        "BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage",
-    },
-    "staticfiles": {
-        # Option A: WhiteNoise serving without build-time compression crash
-        "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
-    },
-}
-
-
